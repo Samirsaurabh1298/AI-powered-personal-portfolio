@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import avatarImg from '../assets/samir-avatar.jpeg'
 import { useChat } from '../context/ChatContext'
 import { useVoice } from '../context/VoiceContext'
@@ -52,6 +52,7 @@ export default function AvatarHero() {
   const ringSpeed = RING_SPEEDS[voiceState] || 1.2
   const isSpeaking = voiceState === 'speaking' || voiceState === 'greeting'
   const isListening = voiceState === 'listening'
+  const reduceMotion = !!useReducedMotion()
 
   useEffect(() => {
     const t = setTimeout(() => setShowBubble(true), 1200)
@@ -126,8 +127,8 @@ export default function AvatarHero() {
         {isVoiceActive && (
           <motion.div
             key={voiceState}
-            animate={{ scale: [1, 1.1, 1], opacity: [0.85, 0.35, 0.85] }}
-            transition={{ duration: ringSpeed, repeat: Infinity, ease: 'easeInOut' }}
+            animate={reduceMotion ? { scale: 1, opacity: 0.7 } : { scale: [1, 1.1, 1], opacity: [0.85, 0.35, 0.85] }}
+            transition={reduceMotion ? { duration: 0 } : { duration: ringSpeed, repeat: Infinity, ease: 'easeInOut' }}
             style={{
               position: 'absolute', inset: -10, borderRadius: '50%',
               border: `2px solid ${ringColor}`,
@@ -141,8 +142,8 @@ export default function AvatarHero() {
         {isVoiceActive && (
           <motion.div
             key={`${voiceState}-outer`}
-            animate={{ scale: [1, 1.16, 1], opacity: [0.4, 0.06, 0.4] }}
-            transition={{ duration: ringSpeed * 1.4, repeat: Infinity, ease: 'easeInOut', delay: 0.25 }}
+            animate={reduceMotion ? { scale: 1, opacity: 0.25 } : { scale: [1, 1.16, 1], opacity: [0.4, 0.06, 0.4] }}
+            transition={reduceMotion ? { duration: 0 } : { duration: ringSpeed * 1.4, repeat: Infinity, ease: 'easeInOut', delay: 0.25 }}
             style={{
               position: 'absolute', inset: -22, borderRadius: '50%',
               border: `1px solid ${ringColor}`,
@@ -158,16 +159,20 @@ export default function AvatarHero() {
             alt="Samir Saurabh"
             fetchPriority="high"
             animate={
-              isBlinking
+              isBlinking && !reduceMotion
                 ? { scaleY: 0.08, scale: 1 }
+                : reduceMotion
+                  ? { scaleY: 1, scale: 1 }
                 : isSpeaking
                   ? { scaleY: 1, scale: [1, 1.009, 0.996, 1.007, 1] }
                   : isListening
                     ? { scaleY: 1, scale: [1, 1.003, 0.999, 1] }
-                    : { scaleY: 1, scale: [1, 1.004, 1] }
+                    : { scaleY: 1, scale: [1, 1.012, 1] }
             }
             transition={
-              isBlinking
+              reduceMotion
+                ? { duration: 0 }
+                : isBlinking
                 ? { duration: 0.08 }
                 : isSpeaking
                   ? { duration: 0.38, repeat: Infinity, repeatType: 'mirror' }
@@ -191,13 +196,13 @@ export default function AvatarHero() {
 
         {/* Breathing wrapper */}
         <motion.div
-          animate={{ scale: [1, 1.015, 1] }}
-          transition={{ duration: 4, ease: 'easeInOut', repeat: Infinity }}
+          animate={reduceMotion ? { scale: 1 } : { scale: [1, 1.015, 1] }}
+          transition={reduceMotion ? { duration: 0 } : { duration: 4, ease: 'easeInOut', repeat: Infinity }}
           style={{ position: 'absolute', inset: -2, borderRadius: '50%', border: '2px solid rgba(34,211,238,0.2)', pointerEvents: 'none' }}
         />
 
         {/* Status badge */}
-        <div className="avatar-status-badge">
+        <div className="avatar-status-badge" role="status" aria-live="polite" aria-atomic="true">
           {isVoiceActive ? (
             <>
               <VoiceStateDot state={voiceState} />
