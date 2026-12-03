@@ -75,6 +75,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const isStreamingRef = useRef(false)
   const historyRef = useRef<{ role: string; content: string }[]>([])
   const abortControllerRef = useRef<AbortController | null>(null)
+  const requestIdRef = useRef(0) // latest request owns the streaming flags
+  const epochRef = useRef(0) // bumped by clearChat so stale requests can't write into a fresh chat
 
   const abortCurrentStream = useCallback(() => {
     if (abortControllerRef.current) {
@@ -101,8 +103,14 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     isStreamingRef.current = true
     setIsStreaming(true)
 
-    const botPlaceholder: Message = { role: 'bot', text: '', time: getTime() }
+    const requestId = ++requestIdRef.current
+    const epoch = epochRef.current
+    const botId = `bot-${requestId}`
+    let accumulated = ''
+    const botPlaceholder: Message = { id: botId, role: 'bot', text: '', time: getTime() }
     setMessages(prev => [...prev, botPlaceholder])
+    const patchBot = (text: string) =>
+      setMessages(prev => prev.map(m => (m.id === botId ? { ...m, text } : m)))
 
     const controller = new AbortController()
     abortControllerRef.current = controller
@@ -150,8 +158,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       const reader = res.body!.getReader()
       const decoder = new TextDecoder()
       let buffer = ''
-      let accumulated = ''
-
       while (true) {
         if (controller.signal.aborted) break
         const { done, value } = await reader.read()
@@ -163,48 +169,49 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           const content = parseSSELine(line.trim())
           if (content) {
             accumulated += content
-            setMessages(prev => {
-              const updated = [...prev]
-              updated[updated.length - 1] = { ...updated[updated.length - 1], text: accumulated }
-              return updated
-            })
+            patchBot(accumulated)
           }
         }
       }
 
-      if (!controller.signal.aborted) {
+      // Aborted mid-read (reader exits via the loop guard): keep what the user saw
+      if (epoch === epochRef.current && accumulated) {
         historyRef.current = [...newHistory, { role: 'assistant', content: accumulated }]
+      }
+      if (controller.signal.aborted && !accumulated) {
+        setMessages(prev => prev.filter(m => m.id !== botId))
       }
     } catch (err: any) {
       if (err.name === 'AbortError') {
-        // Barge-in / intentional abort — remove empty bot placeholder
-        setMessages(prev => {
-          const last = prev[prev.length - 1]
-          if (last?.role === 'bot' && !last.text) return prev.slice(0, -1)
-          return prev
-        })
-      } else {
-        setMessages(prev => {
-          const updated = [...prev]
-          updated[updated.length - 1] = {
-            ...updated[updated.length - 1],
-            text: `Sorry, something went wrong. Please try again. (${(err as Error).message})`,
+        // Barge-in / clear — keep a partial reply (and sync history to it), drop an empty one
+        if (accumulated) {
+          if (epoch === epochRef.current) {
+            historyRef.current = [...newHistory, { role: 'assistant', content: accumulated }]
           }
-          return updated
-        })
+        } else {
+          setMessages(prev => prev.filter(m => m.id !== botId))
+        }
+      } else {
+        patchBot(`Sorry, something went wrong. Please try again. (${(err as Error).message})`)
       }
     } finally {
       if (abortControllerRef.current === controller) {
         abortControllerRef.current = null
       }
-      isStreamingRef.current = false
-      setIsStreaming(false)
+      // Only the newest request may reset the flags; an aborted predecessor must not
+      if (requestIdRef.current === requestId) {
+        isStreamingRef.current = false
+        setIsStreaming(false)
+      }
     }
   }, [abortCurrentStream])
 
   const clearChat = useCallback(() => {
+    epochRef.current++
     abortCurrentStream()
     historyRef.current = []
+    isStreamingRef.current = false
+    setIsStreaming(false)
     setMessages([{
       role: 'bot',
       text: "Hey, I'm Samir 👋 Welcome to my portfolio. Ask me anything about my experience, skills, or projects!",
