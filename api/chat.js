@@ -62,8 +62,7 @@ export default async function handler(req) {
     })
   }
 
-  // Keep last 15 exchanges for lower latency
-  const contextMessages = messages.slice(-15)
+  const contextMessages = messages.slice(-20)
 
   const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
