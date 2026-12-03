@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import avatarImg from '../assets/samir-avatar.jpeg'
 import { useChat } from '../context/ChatContext'
 import { useVoice } from '../context/VoiceContext'
@@ -26,6 +26,9 @@ const STATE_LABEL: Record<string, string> = {
 
 const LANG_LABEL: Record<DetectedLang, string> = {
   en: 'EN', hi: 'HI', mixed: 'HI/EN',
+}
+const LANG_NAME: Record<DetectedLang, string> = {
+  en: 'English', hi: 'Hindi', mixed: 'Hindi and English',
 }
 
 export default function AvatarHero() {
@@ -193,26 +196,6 @@ export default function AvatarHero() {
           style={{ position: 'absolute', inset: -2, borderRadius: '50%', border: '2px solid rgba(34,211,238,0.2)', pointerEvents: 'none' }}
         />
 
-        {/* Speaking lip-sync waveform overlay — shown at bottom of avatar */}
-        <AnimatePresence>
-          {isSpeaking && (
-            <motion.div
-              initial={{ opacity: 0, scaleY: 0 }}
-              animate={{ opacity: 1, scaleY: 1 }}
-              exit={{ opacity: 0, scaleY: 0 }}
-              transition={{ duration: 0.2 }}
-              style={{
-                position: 'absolute', bottom: 12, left: '50%', transform: 'translateX(-50%)',
-                display: 'flex', alignItems: 'flex-end', gap: 2.5, zIndex: 3,
-                background: 'rgba(0,0,0,0.35)', borderRadius: 10, padding: '4px 8px',
-                backdropFilter: 'blur(4px)',
-              }}
-            >
-              <LipSyncBars />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         {/* Status badge */}
         <div className="avatar-status-badge">
           {isVoiceActive ? (
@@ -220,7 +203,7 @@ export default function AvatarHero() {
               <VoiceStateDot state={voiceState} />
               {STATE_LABEL[voiceState]}
               {isVoiceActive && detectedLang !== 'en' && (
-                <span className="lang-badge">{LANG_LABEL[detectedLang]}</span>
+                <span className="lang-badge" title={`Detected language: ${LANG_NAME[detectedLang]}`} aria-label={`Detected language: ${LANG_NAME[detectedLang]}`}>{LANG_LABEL[detectedLang]}</span>
               )}
             </>
           ) : (
@@ -259,17 +242,19 @@ export default function AvatarHero() {
                 🎙 Voice Active
               </span>
               <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                {/* Barge-in button — shown while AI is speaking */}
-                {isSpeaking && (
-                  <button
-                    onClick={interrupt}
-                    className="barge-in-btn"
-                    aria-label="Interrupt AI — start speaking"
-                    title="Interrupt and speak"
-                  >
-                    ✋ Interrupt
-                  </button>
-                )}
+                {/* Barge-in: fixed slot so the row doesn't reflow when speech starts/ends */}
+                <button
+                  onClick={interrupt}
+                  className="barge-in-btn"
+                  aria-label="Interrupt and speak"
+                  title="Interrupt and speak"
+                  tabIndex={isSpeaking ? 0 : -1}
+                  aria-hidden={!isSpeaking}
+                  style={{ visibility: isSpeaking ? 'visible' : 'hidden' }}
+                >
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect width="10" height="10" rx="1.5" fill="currentColor" /></svg>
+                  Interrupt
+                </button>
                 {!showTextInput && (
                   <button
                     onClick={() => setShowTextInput(true)}
@@ -411,34 +396,6 @@ function BubbleContent({ voiceState, interimTranscript, showReply, lastBotText, 
     <div style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.6, marginBottom: 10 }}>
       <TypewriterText text="Hey, I'm Samir 👋 Ask me anything about my work or experience!" />
     </div>
-  )
-}
-
-// ── Animated lip-sync waveform ─────────────────────────────────────────────────
-const LIP_SYNC_BARS = [
-  { h: 5, d: 0 }, { h: 9, d: 0.08 }, { h: 13, d: 0.16 },
-  { h: 16, d: 0.24 }, { h: 13, d: 0.32 }, { h: 9, d: 0.4 }, { h: 5, d: 0.48 },
-]
-
-function LipSyncBars() {
-  return (
-    <>
-      {LIP_SYNC_BARS.map((b, i) => (
-        <motion.span
-          key={i}
-          animate={{ scaleY: [0.3, 1, 0.5, 0.9, 0.3] }}
-          transition={{ duration: 0.5, repeat: Infinity, delay: b.d, ease: 'easeInOut' }}
-          style={{
-            display: 'inline-block',
-            width: 3,
-            height: b.h,
-            background: 'var(--accent)',
-            borderRadius: 2,
-            transformOrigin: 'center',
-          }}
-        />
-      ))}
-    </>
   )
 }
 
