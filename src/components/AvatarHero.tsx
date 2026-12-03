@@ -153,7 +153,7 @@ export default function AvatarHero() {
           <motion.img
             src={avatarImg}
             alt="Samir Saurabh"
-            loading="eager"
+            fetchPriority="high"
             animate={
               isBlinking
                 ? { scaleY: 0.08, scale: 1 }
