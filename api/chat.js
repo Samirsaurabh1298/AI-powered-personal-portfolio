@@ -1,14 +1,6 @@
-export const config = { runtime: 'edge' }
+import { LANGUAGE_RULES } from '../shared/languageRules.js'
 
-const HINDI_INSTRUCTION = `
-Language Rules (CRITICAL — follow these exactly):
-- Automatically detect the language of the user's message.
-- If the user writes or speaks in Hindi (Devanagari or Hinglish), respond FULLY in Hindi using Devanagari script.
-- If the user writes in English, respond in English.
-- If the user mixes Hindi and English (Hinglish), respond in a natural Hinglish blend matching their style.
-- NEVER switch language unless the user switches first.
-- When responding in Hindi, use informal/friendly tone (तुम/तुम्हारे) — like talking to a friend.
-`
+export const config = { runtime: 'edge' }
 
 const SYSTEM_CONTEXT = `You are an AI assistant for Samir Saurabh's portfolio website. Answer questions about Samir in first person (as if you are him). Be concise, professional, and friendly. Keep answers under 150 words unless asked for details. Use markdown for lists and emphasis when helpful.
 
@@ -29,7 +21,7 @@ About Samir:
 - Location: Bangalore, India
 - Open to new remote opportunities
 
-${HINDI_INSTRUCTION}`
+${LANGUAGE_RULES}`
 
 export default async function handler(req) {
   if (req.method === 'OPTIONS') {

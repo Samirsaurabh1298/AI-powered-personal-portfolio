@@ -1,23 +1,14 @@
 import { createContext, useContext, useState, useRef, useCallback, type ReactNode } from 'react'
+import { LANGUAGE_RULES } from '../../shared/languageRules.js'
 import type { Message, ChatContextType } from '../types'
 
 const ChatContext = createContext<ChatContextType | null>(null)
-
-const HINDI_INSTRUCTION = `
-Language Rules (CRITICAL):
-- Detect the language of the user's message automatically.
-- If the user writes or speaks in Hindi (Devanagari or Hinglish), respond FULLY in Hindi.
-- If the user writes in English, respond in English.
-- If the user mixes Hindi and English (Hinglish), respond in a natural Hinglish blend.
-- NEVER switch language unless the user switches first.
-- When responding in Hindi, use informal/friendly tone (तुम/तुम्हारे).
-`
 
 const SYSTEM_CONTEXT_DEV = `You are an AI assistant for Samir Saurabh's portfolio. Answer in first person as Samir. Be concise and professional. Keep answers under 150 words unless asked for details. Use markdown for lists and emphasis when helpful.
 
 About Samir: Frontend Engineer, 4+ years at Mahindra First Choice Wheels Ltd., Bangalore. React, TypeScript, Core Web Vitals expert. Built 4+ production apps for 300K+ monthly users. LCP 1.8s, FID 14ms, CLS 0.12. GitHub: https://github.com/Samirsaurabh1298. Open to remote opportunities.
 
-${HINDI_INSTRUCTION}`
+${LANGUAGE_RULES}`
 
 function getTime() {
   return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
