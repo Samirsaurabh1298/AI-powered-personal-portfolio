@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { useChat } from './ChatContext'
-import type { VoiceContextType } from '../types'
+import type { VoiceContextType, DetectedLang } from '../types'
 
 export type { VoiceContextType }
 
@@ -33,6 +33,14 @@ function stripMarkdown(text: string): string {
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/\n+/g, ' ')
     .trim()
+}
+
+// Devanagari → Hindi; Latin only → English; both → mixed
+function detectLang(text: string): DetectedLang {
+  const hasDev = /[ऀ-ॿ]/.test(text)
+  const hasLatin = /[A-Za-z]/.test(text)
+  if (hasDev && hasLatin) return 'mixed'
+  return hasDev ? 'hi' : 'en'
 }
 
 // Research-backed male voice selection — priority order from most to least preferred
@@ -60,10 +68,11 @@ function waitForVoices(): Promise<SpeechSynthesisVoice[]> {
 }
 
 export function VoiceProvider({ children }: { children: ReactNode }) {
-  const { sendMessage, messages, isStreaming } = useChat()
+  const { sendMessage, messages, isStreaming, abortCurrentStream } = useChat()
 
   const [voiceState, setVoiceState] = useState<VoiceContextType['voiceState']>('idle')
   const [interimTranscript, setInterimTranscript] = useState('')
+  const [detectedLang, setDetectedLang] = useState<DetectedLang>('en')
   const [isSupported] = useState(() =>
     typeof window !== 'undefined' &&
     ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window) &&
@@ -174,6 +183,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
 
       if (final && !finalSent) {
         finalSent = true
+        setDetectedLang(detectLang(final))
         setInterimTranscript('')
         setState('processing')
 
@@ -275,8 +285,21 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     setInterimTranscript('')
   }, [setState])
 
+  // Barge-in: silence TTS, cancel any in-flight reply, and go straight back to listening
+  const interrupt = useCallback(() => {
+    if (!hasStartedRef.current) return
+    if (processingTimerRef.current) {
+      clearTimeout(processingTimerRef.current)
+      processingTimerRef.current = null
+    }
+    utteranceRef.current = null
+    window.speechSynthesis.cancel()
+    abortCurrentStream()
+    startListeningRef.current()
+  }, [abortCurrentStream])
+
   return (
-    <VoiceCtx.Provider value={{ voiceState, interimTranscript, startVoiceExperience, stopVoice, isSupported }}>
+    <VoiceCtx.Provider value={{ voiceState, interimTranscript, detectedLang, startVoiceExperience, stopVoice, interrupt, isSupported }}>
       {children}
     </VoiceCtx.Provider>
   )

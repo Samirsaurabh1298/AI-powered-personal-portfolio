@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import avatarImg from '../assets/samir-avatar.jpeg'
 import { useChat } from '../context/ChatContext'
 import { useVoice } from '../context/VoiceContext'
-import type { TypewriterTextProps } from '../types'
+import type { TypewriterTextProps, DetectedLang } from '../types'
 
 const SUGGESTIONS = ['React performance?', 'Open to remote?', 'Core Web Vitals?', 'Side projects?']
 
@@ -24,6 +24,10 @@ const STATE_LABEL: Record<string, string> = {
   listening: 'Listening...', processing: 'Thinking...',
 }
 
+const LANG_LABEL: Record<DetectedLang, string> = {
+  en: 'EN', hi: 'HI', mixed: 'HI/EN',
+}
+
 export default function AvatarHero() {
   const containerRef = useRef<HTMLDivElement>(null)
   const eyeRef = useRef<HTMLDivElement>(null)
@@ -38,12 +42,13 @@ export default function AvatarHero() {
   const [showTextInput, setShowTextInput] = useState(false)
 
   const { sendMessage, isStreaming, messages } = useChat()
-  const { voiceState, interimTranscript, startVoiceExperience, stopVoice, isSupported } = useVoice()
+  const { voiceState, interimTranscript, detectedLang, startVoiceExperience, stopVoice, interrupt, isSupported } = useVoice()
 
   const isVoiceActive = voiceState !== 'idle'
   const ringColor = RING_COLORS[voiceState] || RING_COLORS.idle
   const ringSpeed = RING_SPEEDS[voiceState] || 1.2
   const isSpeaking = voiceState === 'speaking' || voiceState === 'greeting'
+  const isListening = voiceState === 'listening'
 
   useEffect(() => {
     const t = setTimeout(() => setShowBubble(true), 1200)
@@ -148,20 +153,24 @@ export default function AvatarHero() {
           <motion.img
             src={avatarImg}
             alt="Samir Saurabh"
-            fetchPriority="high"
+            loading="eager"
             animate={
               isBlinking
                 ? { scaleY: 0.08, scale: 1 }
                 : isSpeaking
-                  ? { scaleY: 1, scale: [1, 1.006, 0.997, 1.005, 1] }
-                  : { scaleY: 1, scale: 1 }
+                  ? { scaleY: 1, scale: [1, 1.009, 0.996, 1.007, 1] }
+                  : isListening
+                    ? { scaleY: 1, scale: [1, 1.003, 0.999, 1] }
+                    : { scaleY: 1, scale: [1, 1.004, 1] }
             }
             transition={
               isBlinking
                 ? { duration: 0.08 }
                 : isSpeaking
-                  ? { duration: 0.42, repeat: Infinity, repeatType: 'mirror' }
-                  : { duration: 0.08 }
+                  ? { duration: 0.38, repeat: Infinity, repeatType: 'mirror' }
+                  : isListening
+                    ? { duration: 1.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+                    : { duration: 4, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
             }
             style={{
               width: '100%', height: '100%',
@@ -184,12 +193,35 @@ export default function AvatarHero() {
           style={{ position: 'absolute', inset: -2, borderRadius: '50%', border: '2px solid rgba(34,211,238,0.2)', pointerEvents: 'none' }}
         />
 
+        {/* Speaking lip-sync waveform overlay — shown at bottom of avatar */}
+        <AnimatePresence>
+          {isSpeaking && (
+            <motion.div
+              initial={{ opacity: 0, scaleY: 0 }}
+              animate={{ opacity: 1, scaleY: 1 }}
+              exit={{ opacity: 0, scaleY: 0 }}
+              transition={{ duration: 0.2 }}
+              style={{
+                position: 'absolute', bottom: 12, left: '50%', transform: 'translateX(-50%)',
+                display: 'flex', alignItems: 'flex-end', gap: 2.5, zIndex: 3,
+                background: 'rgba(0,0,0,0.35)', borderRadius: 10, padding: '4px 8px',
+                backdropFilter: 'blur(4px)',
+              }}
+            >
+              <LipSyncBars />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* Status badge */}
         <div className="avatar-status-badge">
           {isVoiceActive ? (
             <>
               <VoiceStateDot state={voiceState} />
               {STATE_LABEL[voiceState]}
+              {isVoiceActive && detectedLang !== 'en' && (
+                <span className="lang-badge">{LANG_LABEL[detectedLang]}</span>
+              )}
             </>
           ) : (
             <>
@@ -222,11 +254,22 @@ export default function AvatarHero() {
 
           {/* Voice active: controls row */}
           {isVoiceActive ? (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 }}>
-              <span style={{ fontSize: 10, color: 'var(--accent)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10, gap: 8 }}>
+              <span style={{ fontSize: 10, color: 'var(--accent)', letterSpacing: '0.05em', textTransform: 'uppercase', flexShrink: 0 }}>
                 🎙 Voice Active
               </span>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                {/* Barge-in button — shown while AI is speaking */}
+                {isSpeaking && (
+                  <button
+                    onClick={interrupt}
+                    className="barge-in-btn"
+                    aria-label="Interrupt AI — start speaking"
+                    title="Interrupt and speak"
+                  >
+                    ✋ Interrupt
+                  </button>
+                )}
                 {!showTextInput && (
                   <button
                     onClick={() => setShowTextInput(true)}
@@ -306,6 +349,8 @@ export default function AvatarHero() {
   )
 }
 
+// ── Sub-components ─────────────────────────────────────────────────────────────
+
 function BubbleContent({ voiceState, interimTranscript, showReply, lastBotText, isStreaming }: {
   voiceState: string; interimTranscript: string; showReply: boolean; lastBotText: string; isStreaming: boolean
 }) {
@@ -313,7 +358,7 @@ function BubbleContent({ voiceState, interimTranscript, showReply, lastBotText, 
     return (
       <div style={{ fontSize: 13, lineHeight: 1.6, minHeight: 36, marginBottom: 6 }}>
         {interimTranscript ? (
-          <span style={{ color: 'var(--text)', fontStyle: 'italic' }}>"{interimTranscript}"</span>
+          <span className="interim-transcript">"{interimTranscript}"</span>
         ) : (
           <span style={{ color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: 8 }}>
             <MicPulse />
@@ -366,6 +411,34 @@ function BubbleContent({ voiceState, interimTranscript, showReply, lastBotText, 
     <div style={{ fontSize: 14, color: 'var(--text)', lineHeight: 1.6, marginBottom: 10 }}>
       <TypewriterText text="Hey, I'm Samir 👋 Ask me anything about my work or experience!" />
     </div>
+  )
+}
+
+// ── Animated lip-sync waveform ─────────────────────────────────────────────────
+const LIP_SYNC_BARS = [
+  { h: 5, d: 0 }, { h: 9, d: 0.08 }, { h: 13, d: 0.16 },
+  { h: 16, d: 0.24 }, { h: 13, d: 0.32 }, { h: 9, d: 0.4 }, { h: 5, d: 0.48 },
+]
+
+function LipSyncBars() {
+  return (
+    <>
+      {LIP_SYNC_BARS.map((b, i) => (
+        <motion.span
+          key={i}
+          animate={{ scaleY: [0.3, 1, 0.5, 0.9, 0.3] }}
+          transition={{ duration: 0.5, repeat: Infinity, delay: b.d, ease: 'easeInOut' }}
+          style={{
+            display: 'inline-block',
+            width: 3,
+            height: b.h,
+            background: 'var(--accent)',
+            borderRadius: 2,
+            transformOrigin: 'center',
+          }}
+        />
+      ))}
+    </>
   )
 }
 

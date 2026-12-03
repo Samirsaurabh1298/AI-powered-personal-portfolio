@@ -746,6 +746,64 @@ html.light .meet-samir-btn {
 }
 .voice-stop-btn:hover { background: rgba(239,68,68,0.18); }
 
+/* ── Barge-in (Interrupt) button ── */
+.barge-in-btn {
+  background: rgba(139,92,246,0.12);
+  border: 1px solid rgba(139,92,246,0.38);
+  color: #a855f7;
+  font-size: 10px;
+  font-family: 'DM Mono', monospace;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background 0.15s, transform 0.1s;
+  animation: bargeInPulse 1.5s ease-in-out infinite;
+}
+.barge-in-btn:hover {
+  background: rgba(139,92,246,0.22);
+  transform: scale(1.04);
+  animation: none;
+}
+@keyframes bargeInPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(139,92,246,0); }
+  50% { box-shadow: 0 0 8px rgba(139,92,246,0.35); }
+}
+
+/* ── Language badge ── */
+.lang-badge {
+  background: rgba(34,211,238,0.15);
+  border: 1px solid rgba(34,211,238,0.35);
+  color: var(--accent);
+  font-size: 8px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.08em;
+  padding: 1px 5px;
+  border-radius: 6px;
+  margin-left: 2px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+html.light .lang-badge {
+  background: rgba(74,144,226,0.12);
+  border-color: rgba(74,144,226,0.3);
+}
+
+/* ── Interim transcript highlight ── */
+.interim-transcript {
+  color: var(--text);
+  font-style: italic;
+  background: rgba(34,211,238,0.06);
+  border-left: 2px solid rgba(34,211,238,0.45);
+  padding: 2px 8px;
+  border-radius: 0 4px 4px 0;
+  display: block;
+}
+html.light .interim-transcript {
+  background: rgba(74,144,226,0.07);
+  border-left-color: rgba(74,144,226,0.4);
+}
+
 /* ── Focus-visible ring (keyboard nav) ── */
 :focus-visible {
   outline: 2px solid var(--accent);

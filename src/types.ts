@@ -9,6 +9,7 @@ export interface ChatContextType {
   sendMessage: (text: string) => Promise<void>
   isStreaming: boolean
   clearChat: () => void
+  abortCurrentStream: () => void
 }
 
 export interface ThemeContextType {
@@ -27,10 +28,14 @@ export interface TypewriterTextProps {
   text: string
 }
 
+export type DetectedLang = 'en' | 'hi' | 'mixed'
+
 export interface VoiceContextType {
   voiceState: 'idle' | 'greeting' | 'listening' | 'processing' | 'speaking'
   interimTranscript: string
+  detectedLang: DetectedLang
   startVoiceExperience: () => void
   stopVoice: () => void
+  interrupt: () => void
   isSupported: boolean
 }
