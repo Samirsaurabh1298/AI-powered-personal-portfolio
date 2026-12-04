@@ -37,9 +37,7 @@ export default function AvatarHero() {
   const animFrameRef = useRef<number>(0)
   const currentPos = useRef({ x: 0, y: 0 })
   const targetPos = useRef({ x: 0, y: 0 })
-  const blinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const [isBlinking, setIsBlinking] = useState(false)
   const [showBubble, setShowBubble] = useState(false)
   const [miniInput, setMiniInput] = useState('')
   const [showTextInput, setShowTextInput] = useState(false)
@@ -90,19 +88,6 @@ export default function AvatarHero() {
       window.removeEventListener('mousemove', handleMouse)
       cancelAnimationFrame(animFrameRef.current)
     }
-  }, [])
-
-  // Random blink
-  useEffect(() => {
-    const scheduleBlink = () => {
-      const delay = 3000 + Math.random() * 3000
-      blinkTimerRef.current = setTimeout(() => {
-        setIsBlinking(true)
-        setTimeout(() => { setIsBlinking(false); scheduleBlink() }, 150)
-      }, delay)
-    }
-    scheduleBlink()
-    return () => { if (blinkTimerRef.current) clearTimeout(blinkTimerRef.current) }
   }, [])
 
   const handleSend = () => {
@@ -159,21 +144,17 @@ export default function AvatarHero() {
             alt="Samir Saurabh"
             fetchPriority="high"
             animate={
-              isBlinking && !reduceMotion
-                ? { scaleY: 0.08, scale: 1 }
-                : reduceMotion
-                  ? { scaleY: 1, scale: 1 }
+              reduceMotion
+                ? { scale: 1 }
                 : isSpeaking
-                  ? { scaleY: 1, scale: [1, 1.009, 0.996, 1.007, 1] }
+                  ? { scale: [1, 1.009, 0.996, 1.007, 1] }
                   : isListening
-                    ? { scaleY: 1, scale: [1, 1.003, 0.999, 1] }
-                    : { scaleY: 1, scale: [1, 1.012, 1] }
+                    ? { scale: [1, 1.003, 0.999, 1] }
+                    : { scale: [1, 1.012, 1] }
             }
             transition={
               reduceMotion
                 ? { duration: 0 }
-                : isBlinking
-                ? { duration: 0.08 }
                 : isSpeaking
                   ? { duration: 0.38, repeat: Infinity, repeatType: 'mirror' }
                   : isListening
