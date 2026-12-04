@@ -1,4 +1,5 @@
 import { LANGUAGE_RULES } from '../shared/languageRules.js'
+import { GROQ_MODEL, GROQ_REASONING_EFFORT } from '../shared/chatConfig.js'
 
 export const config = { runtime: 'edge' }
 
@@ -71,7 +72,8 @@ export default async function handler(req) {
       'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
     },
     body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',
+      model: GROQ_MODEL,
+      reasoning_effort: GROQ_REASONING_EFFORT,
       messages: [
         { role: 'system', content: SYSTEM_CONTEXT },
         ...contextMessages,

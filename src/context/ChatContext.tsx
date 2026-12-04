@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useRef, useCallback, type ReactNode } from 'react'
 import { LANGUAGE_RULES } from '../../shared/languageRules.js'
+import { GROQ_MODEL, GROQ_REASONING_EFFORT } from '../../shared/chatConfig.js'
 import type { Message, ChatContextType } from '../types'
 
 const ChatContext = createContext<ChatContextType | null>(null)
@@ -119,7 +120,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
               'Authorization': `Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
             },
             body: JSON.stringify({
-              model: 'llama-3.3-70b-versatile',
+              model: GROQ_MODEL,
+              reasoning_effort: GROQ_REASONING_EFFORT,
               messages: [
                 { role: 'system', content: SYSTEM_CONTEXT_DEV },
                 ...newHistory,
