@@ -39,7 +39,7 @@ export default function AIChat() {
 
   return (
     <section id="ai-chat" className="px-5 py-16 md:px-12 md:py-28" style={{ background: 'var(--bg)' }}>
-      <div className="section-label">Powered by Groq AI</div>
+      <div className="section-label">AI Assistant</div>
       <motion.h2
         className="section-title"
         initial={{ opacity: 0, y: 24 }}
@@ -89,7 +89,7 @@ export default function AIChat() {
             <div style={{ flex: 1 }}>
               <div className="font-display font-bold text-sm" style={{ color: 'var(--text)' }}>Samir's AI Assistant</div>
               <div className="chat-status">
-                {isStreaming ? 'Samir is typing...' : 'Online · Powered by Groq'}
+                {isStreaming ? 'Samir is typing...' : 'Online'}
               </div>
             </div>
             <button
