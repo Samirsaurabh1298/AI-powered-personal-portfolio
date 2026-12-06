@@ -25,7 +25,7 @@ async function notifyResumeDownload() {
 }
 
 const STATS: AnimatedStatProps[] = [
-  { value: 4, suffix: '+', label: 'Years Experience', delay: 600 },
+  { value: 4.8, suffix: '', label: 'Years Experience', delay: 600 },
   { value: 300, suffix: 'K+', label: 'Monthly Users', delay: 700 },
   { value: 35, suffix: '%', label: 'Perf Improvement', delay: 800 },
   { value: 1.8, suffix: 's', label: 'LCP Achieved', delay: 900 },
