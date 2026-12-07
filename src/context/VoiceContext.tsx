@@ -21,7 +21,7 @@ export function useVoice(): VoiceContextType {
 }
 
 const GREETING =
-  "Hey! I'm Samir. Welcome to my portfolio! I'm a Frontend Engineer with 4.8 years of experience in React and TypeScript. I've built apps used by over 300 thousand users every month. Feel free to ask me anything about my work, projects, or skills!"
+  "Hey! I'm Samir. Welcome to my portfolio! I'm a Frontend Engineer with 4+ years of experience in React and TypeScript. I've built apps used by over 300 thousand users every month. Feel free to ask me anything about my work, projects, or skills!"
 
 function stripMarkdown(text: string): string {
   return text
