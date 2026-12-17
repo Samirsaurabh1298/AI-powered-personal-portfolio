@@ -43,14 +43,33 @@ function detectLang(text: string): DetectedLang {
   return hasDev ? 'hi' : 'en'
 }
 
-// Research-backed male voice selection — priority order from most to least preferred
+// Prefer neural/"natural" voices (far less robotic than the default system voices).
+// Order: Edge/Windows neural male voices, then macOS/Chrome quality voices, then any English male voice.
+const PREFERRED_VOICES = [
+  'Microsoft Prabhat Online (Natural)', // English (India)
+  'Microsoft Ryan Online (Natural)',
+  'Microsoft Guy Online (Natural)',
+  'Microsoft Christopher Online (Natural)',
+  'Microsoft Eric Online (Natural)',
+  'Microsoft Brian Online (Natural)',
+  'Google UK English Male',
+  'Daniel',
+  'Alex',
+]
+
 function selectMaleVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-  const maleNames = ['male', 'david', 'mark', 'guy', 'daniel', 'alex', 'fred', 'arthur', 'ryan', 'tom', 'james']
+  const english = voices.filter(v => v.lang.toLowerCase().startsWith('en'))
+  for (const name of PREFERRED_VOICES) {
+    const hit = english.find(v => v.name.includes(name))
+    if (hit) return hit
+  }
+  const maleNames = ['male', 'david', 'mark', 'guy', 'ryan', 'james', 'george', 'ravi']
   return (
-    voices.find(v => v.name === 'Google UK English Male') ||
-    voices.find(v => v.lang.startsWith('en') && maleNames.some(k => v.name.toLowerCase().includes(k))) ||
-    voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('google')) ||
-    voices.find(v => v.lang.startsWith('en')) ||
+    english.find(v => /natural|neural|online/i.test(v.name) && maleNames.some(k => v.name.toLowerCase().includes(k))) ||
+    english.find(v => /natural|neural/i.test(v.name)) ||
+    english.find(v => maleNames.some(k => v.name.toLowerCase().includes(k))) ||
+    english.find(v => v.name.toLowerCase().includes('google')) ||
+    english[0] ||
     null
   )
 }
@@ -120,9 +139,9 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
     const utterance = new SpeechSynthesisUtterance(cleaned)
     utteranceRef.current = utterance
 
-    utterance.lang = 'en-US'
-    utterance.rate = 0.88
-    utterance.pitch = 0.85
+    utterance.lang = maleVoiceRef.current?.lang || 'en-US'
+    utterance.rate = 1.0
+    utterance.pitch = 1.0
     utterance.volume = 1.0
     if (maleVoiceRef.current) utterance.voice = maleVoiceRef.current
 
