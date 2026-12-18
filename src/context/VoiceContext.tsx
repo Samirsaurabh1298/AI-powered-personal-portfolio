@@ -52,6 +52,7 @@ const PREFERRED_VOICES = [
   'Microsoft Christopher Online (Natural)',
   'Microsoft Eric Online (Natural)',
   'Microsoft Brian Online (Natural)',
+  'Google US English',
   'Google UK English Male',
   'Daniel',
   'Alex',
@@ -104,6 +105,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   const maleVoiceRef = useRef<SpeechSynthesisVoice | null>(null)
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null) // prevents GC killing onend
   const startListeningRef = useRef<() => void>(() => {})
+  const speakTokenRef = useRef(0) // invalidates in-flight speech when cancelled
   const processingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const setState = useCallback((s: VoiceContextType['voiceState']) => {
@@ -114,19 +116,11 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
   // Keep ref in sync with state for use inside callbacks
   useEffect(() => { voiceStateRef.current = voiceState }, [voiceState])
 
-  // Chrome 15s TTS cut-off workaround — pause/resume every 10s while speaking
-  useEffect(() => {
-    const id = setInterval(() => {
-      if (voiceStateRef.current === 'speaking' && window.speechSynthesis.speaking) {
-        window.speechSynthesis.pause()
-        window.speechSynthesis.resume()
-      }
-    }, 10_000)
-    return () => clearInterval(id)
-  }, [])
-
+  // Speak sentence-by-sentence: Chrome's online voices cut off / garble long utterances
+  // (the 15s bug), and short chunks sound clearer and start faster.
   const speak = useCallback((text: string) => {
     window.speechSynthesis.cancel()
+    const token = ++speakTokenRef.current
 
     const cleaned = stripMarkdown(text)
     if (!cleaned) {
@@ -134,39 +128,44 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       return
     }
 
-    // Research fix: always create a NEW utterance — never reuse (Firefox reuse bug)
-    // Research fix: store in ref — prevents GC from killing onend before it fires
-    const utterance = new SpeechSynthesisUtterance(cleaned)
-    utteranceRef.current = utterance
-
-    utterance.lang = maleVoiceRef.current?.lang || 'en-US'
-    utterance.rate = 1.0
-    utterance.pitch = 1.0
-    utterance.volume = 1.0
-    if (maleVoiceRef.current) utterance.voice = maleVoiceRef.current
+    const chunks = (cleaned.match(/[^.!?]+[.!?]*\s*/g) || [cleaned])
+      .map(c => c.trim())
+      .filter(Boolean)
 
     setState('speaking')
 
-    utterance.onend = () => {
+    const finish = () => {
       utteranceRef.current = null
-      // Small delay before restarting listening — avoids Chrome race condition
       setTimeout(() => {
-        if (voiceStateRef.current === 'speaking') startListeningRef.current()
+        if (token === speakTokenRef.current && voiceStateRef.current === 'speaking') startListeningRef.current()
       }, 400)
     }
 
-    utterance.onerror = (e) => {
-      utteranceRef.current = null
-      // 'interrupted' fires when we call cancel() — not a real error
-      if ((e as any).error === 'interrupted') return
-      setTimeout(() => {
-        if (voiceStateRef.current === 'speaking') startListeningRef.current()
-      }, 400)
+    const speakChunk = (i: number) => {
+      if (token !== speakTokenRef.current) return
+      if (i >= chunks.length) { finish(); return }
+
+      // Always a NEW utterance (Firefox reuse bug), held in a ref so GC can't drop onend
+      const utterance = new SpeechSynthesisUtterance(chunks[i])
+      utteranceRef.current = utterance
+      utterance.lang = maleVoiceRef.current?.lang || 'en-US'
+      utterance.rate = 1.0
+      utterance.pitch = 1.0
+      utterance.volume = 1.0
+      if (maleVoiceRef.current) utterance.voice = maleVoiceRef.current
+
+      utterance.onend = () => speakChunk(i + 1)
+      utterance.onerror = (e) => {
+        // 'interrupted' / 'canceled' fire when we call cancel() — not a real error
+        const err = (e as any).error
+        if (err === 'interrupted' || err === 'canceled') return
+        speakChunk(i + 1)
+      }
+      window.speechSynthesis.speak(utterance)
     }
 
-    // Research fix: setTimeout after cancel() before speak() — Firefox cancel+speak bug
-    // where new utterance is silently discarded if spoken synchronously after cancel
-    setTimeout(() => window.speechSynthesis.speak(utterance), 50)
+    // Firefox drops an utterance spoken synchronously after cancel()
+    setTimeout(() => speakChunk(0), 50)
   }, [setState])
 
   const startListening = useCallback(() => {
@@ -297,6 +296,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       clearTimeout(processingTimerRef.current)
       processingTimerRef.current = null
     }
+    speakTokenRef.current++
     window.speechSynthesis.cancel()
     utteranceRef.current = null
     hasStartedRef.current = false
@@ -312,6 +312,7 @@ export function VoiceProvider({ children }: { children: ReactNode }) {
       processingTimerRef.current = null
     }
     utteranceRef.current = null
+    speakTokenRef.current++
     window.speechSynthesis.cancel()
     abortCurrentStream()
     startListeningRef.current()
