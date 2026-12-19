@@ -12,6 +12,8 @@ import ErrorBoundary from './components/ErrorBoundary'
 const Experience = lazy(() => import('./components/Experience'))
 const Projects = lazy(() => import('./components/Projects'))
 const AIChat = lazy(() => import('./components/AIChat'))
+const FitAnalyzer = lazy(() => import('./components/FitAnalyzer'))
+const VitalsPanel = lazy(() => import('./components/VitalsPanel'))
 const Contact = lazy(() => import('./components/Contact'))
 
 function Portfolio() {
@@ -27,6 +29,8 @@ function Portfolio() {
             <Experience />
             <Projects />
             <AIChat />
+            <FitAnalyzer />
+            <VitalsPanel />
             <Contact />
           </Suspense>
         </ErrorBoundary>

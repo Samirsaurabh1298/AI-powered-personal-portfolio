@@ -11,6 +11,7 @@ const NAV_LINKS: NavLink[] = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'ai-chat', label: 'AI Chat' },
+  { id: 'fit', label: 'Role Fit' },
   { id: 'contact', label: 'Contact' },
 ]
 
