@@ -18,7 +18,7 @@ const STATUS_STYLE: Record<Status, { label: string; color: string }> = {
 }
 
 const SAMPLE_JD =
-  'Senior Frontend Engineer. Own the architecture of a high-traffic React and TypeScript web app. Drive Core Web Vitals and performance budgets. Build and maintain a shared component library. Ship real-time features. Integrate LLM features into the product. Mentor junior engineers. Experience with GraphQL is a plus.'
+  'Senior Software Engineer — Full Stack. 5+ years of experience with React and TypeScript on the frontend. Strong backend skills in Node.js or Go. Experience designing and owning REST and GraphQL APIs. Comfortable with PostgreSQL and Redis. Build and maintain CI/CD pipelines. Lead cross-functional projects from design to production. Core Web Vitals and performance optimization experience is a strong plus. Prior experience at a product company with 1M+ users preferred.'
 
 export default function FitAnalyzer() {
   const [jd, setJd] = useState('')

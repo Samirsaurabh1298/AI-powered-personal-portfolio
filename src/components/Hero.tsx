@@ -136,7 +136,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.8 }}
           >
             <a href="#projects" className="btn-primary">View Projects →</a>
-            <a href="#ai-chat" className="btn-secondary">💬 Full AI Chat</a>
+            <a href="#ai-chat" className="btn-secondary">Ask AI →</a>
             <a
               href="https://drive.google.com/file/d/1T1QPvhqMpnnSoBDuhAWGvkJPhu4lKeny/view?usp=sharing"
               target="_blank"

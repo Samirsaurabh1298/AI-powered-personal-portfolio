@@ -28,6 +28,14 @@ const EXPERIENCE: ExperienceItem[] = [
       'Reduced design-to-development turnaround by 30% through systematic component reuse.',
     ],
   },
+  {
+    period: '2016 — 2020',
+    role: 'B.Tech — Computer Science & Engineering',
+    company: 'School of Research and Technology · Bhopal, India',
+    bullets: [
+      'Graduated with a degree in Computer Science, building a foundation in data structures, algorithms, and software engineering.',
+    ],
+  },
 ]
 
 export default function Experience() {

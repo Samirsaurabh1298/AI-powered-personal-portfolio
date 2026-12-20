@@ -89,7 +89,7 @@ export default function AIChat() {
             <div style={{ flex: 1 }}>
               <div className="font-display font-bold text-sm" style={{ color: 'var(--text)' }}>Samir's AI Assistant</div>
               <div className="chat-status">
-                {isStreaming ? 'Samir is typing...' : 'Online'}
+                {isStreaming ? 'AI is responding...' : 'Online · Powered by AI'}
               </div>
             </div>
             <button

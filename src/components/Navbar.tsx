@@ -12,6 +12,7 @@ const NAV_LINKS: NavLink[] = [
   { id: 'projects', label: 'Projects' },
   { id: 'ai-chat', label: 'AI Chat' },
   { id: 'fit', label: 'Role Fit' },
+  { id: 'vitals', label: 'Vitals' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -36,7 +37,7 @@ export default function Navbar() {
           if (entry.isIntersecting) setActiveSection(entry.target.id)
         })
       },
-      { threshold: 0.4 }
+      { threshold: 0.15 }
     )
     sections.forEach(s => observer.observe(s))
 

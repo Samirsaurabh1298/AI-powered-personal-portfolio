@@ -79,11 +79,11 @@ export default function VitalsPanel() {
   const cards = [
     { key: 'lcp' as const, name: 'LCP', desc: 'Largest Contentful Paint', value: v.lcp, text: v.lcp === null ? 'measuring…' : `${(v.lcp / 1000).toFixed(2)}s` },
     { key: 'cls' as const, name: 'CLS', desc: 'Cumulative Layout Shift', value: v.cls, text: v.cls.toFixed(3) },
-    { key: 'inp' as const, name: 'INP', desc: 'Interaction latency', value: v.inp, text: v.inp === null ? 'interact with the page' : `${Math.round(v.inp)}ms` },
+    { key: 'inp' as const, name: 'INP', desc: 'Interaction latency', value: v.inp, text: v.inp === null ? 'click anywhere to measure' : `${Math.round(v.inp)}ms` },
   ]
 
   return (
-    <section id="vitals" className="px-5 py-16 md:px-12 md:py-24">
+    <section id="vitals" className="px-5 py-16 md:px-12 md:py-24" style={{ background: 'var(--bg)' }}>
       <div className="section-label">Don't take my word for it</div>
       <motion.h2
         className="section-title"

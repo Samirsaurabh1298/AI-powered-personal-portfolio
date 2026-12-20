@@ -13,6 +13,7 @@ interface Project {
   metrics: Metric[]
   nda: boolean
   url: string | null
+  github?: string | null
 }
 
 const PROJECTS: Project[] = [
@@ -28,6 +29,7 @@ const PROJECTS: Project[] = [
     metrics: [{ val: '3×', label: 'Interview Rate' }, { val: '30s', label: 'Analysis' }, { val: 'Live', label: 'Production' }],
     nda: false,
     url: 'https://atsoptimizer-liard.vercel.app',
+    github: 'https://github.com/Samirsaurabh1298/atsoptimizer',
   },
   {
     num: '02',
@@ -53,6 +55,7 @@ const PROJECTS: Project[] = [
     metrics: [{ val: '20', label: 'Live Modules' }, { val: 'LLM', label: 'Every Feature' }, { val: 'DPDP', label: 'Compliant' }],
     nda: false,
     url: 'https://vynora-wheat.vercel.app/',
+    github: 'https://github.com/Samirsaurabh1298/vynora',
   },
   {
     num: '04',
@@ -64,7 +67,8 @@ const PROJECTS: Project[] = [
     approach: 'Jira OAuth loads active sprint tickets for the whole team. AI reads ticket descriptions and generates implementation plans (files to change, edge cases) and test scenarios (happy path, error states, edge cases). Results post back as formatted Jira comments — full traceability from ticket to result.',
     metrics: [{ val: 'Jira', label: 'Connected' }, { val: 'AI', label: 'Plans + Tests' }, { val: 'Zero', label: 'Manual Writing' }],
     nda: false,
-    url: 'https://autoqa-coral.vercel.app/login',
+    url: 'https://autoqa-coral.vercel.app',
+    github: 'https://github.com/Samirsaurabh1298/autoqa',
   },
 
   // ── Production @ scale (NDA) ─────────────────────────────────────
@@ -137,12 +141,12 @@ export default function Projects() {
 
       {/* ── Featured live projects ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" style={{ gap: '1px', background: 'var(--border)', border: '1px solid var(--border)', marginBottom: 1 }}>
-        {featured.map(({ num, accent, stack, name, desc, challenge, approach, metrics, url }, index) => (
+        {featured.map(({ num, accent, stack, name, desc, challenge, approach, metrics, url, github }, index) => (
           <ProjectCard
             key={num}
             num={num} accent={accent} stack={stack} name={name} desc={desc}
             challenge={challenge} approach={approach} metrics={metrics}
-            nda={false} url={url} index={index} featured
+            nda={false} url={url} github={github} index={index} featured
             colSpan={index === featured.length - 1 && featured.length % 3 !== 0}
           />
         ))}
@@ -172,10 +176,10 @@ export default function Projects() {
   )
 }
 
-function ProjectCard({ num, accent, stack, name, desc, challenge, approach, metrics, nda, url, index, featured = false, colSpan = false }: {
+function ProjectCard({ num, accent, stack, name, desc, challenge, approach, metrics, nda, url, github, index, featured = false, colSpan = false }: {
   num: string; accent: string; stack: string[]; name: string; desc: string
   challenge: string; approach: string; metrics: Metric[]
-  nda: boolean; url: string | null; index: number; featured?: boolean; colSpan?: boolean
+  nda: boolean; url: string | null; github?: string | null; index: number; featured?: boolean; colSpan?: boolean
 }) {
   return (
     <motion.div
@@ -230,13 +234,26 @@ function ProjectCard({ num, accent, stack, name, desc, challenge, approach, metr
             <div className="text-[10px] uppercase tracking-wider mt-0.5" style={{ color: 'var(--muted)' }}>{label}</div>
           </div>
         ))}
-        {url && (
-          <a href={url} target="_blank" rel="noreferrer" className="project-live-link ml-auto">
-            View Live →
-          </a>
-        )}
+        <div className="flex items-center gap-3 ml-auto">
+          {github && (
+            <a href={github} target="_blank" rel="noreferrer" className="project-live-link" style={{ opacity: 0.7 }}>
+              GitHub ↗
+            </a>
+          )}
+          {url && (
+            <a href={url} target="_blank" rel="noreferrer" className="project-live-link">
+              View Live →
+            </a>
+          )}
+        </div>
         {nda && (
-          <span className="text-[11px] ml-auto" style={{ color: 'rgba(248,113,113,0.5)' }}>Internal · Not public</span>
+          <a
+            href="#contact"
+            className="text-[11px] ml-auto"
+            style={{ color: 'rgba(248,113,113,0.6)', textDecoration: 'none', borderBottom: '1px solid rgba(248,113,113,0.3)', lineHeight: 1.4 }}
+          >
+            Request case study →
+          </a>
         )}
       </div>
     </motion.div>
