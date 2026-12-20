@@ -39,7 +39,17 @@ export default function Navbar() {
       { threshold: 0.4 }
     )
     sections.forEach(s => observer.observe(s))
-    return () => observer.disconnect()
+
+    // Sections are lazy-loaded, so pick up ones that mount after this effect runs
+    const seen = new Set<Element>(sections)
+    const mutation = new MutationObserver(() => {
+      document.querySelectorAll('section[id]').forEach(s => {
+        if (!seen.has(s)) { seen.add(s); observer.observe(s) }
+      })
+    })
+    mutation.observe(document.body, { childList: true, subtree: true })
+
+    return () => { observer.disconnect(); mutation.disconnect() }
   }, [])
 
   return (

@@ -100,7 +100,7 @@ const PROJECTS: Project[] = [
     desc: 'High-performance marketing website with industry-leading Core Web Vitals — the result of systematically hunting every millisecond.',
     challenge: 'Content-heavy marketing site with images and third-party scripts needed LCP < 2s — load order of 8+ resource types had to be precisely orchestrated.',
     approach: 'Critical CSS inlining, preconnect/preload hints, lazy hydration, aggressive bundle splitting, image optimization pipeline. Every delta traced in DevTools.',
-    metrics: [{ val: '1.8s', label: 'LCP' }, { val: '14ms', label: 'FID' }, { val: '0.12', label: 'CLS' }],
+    metrics: [{ val: '1.8s', label: 'LCP' }, { val: '14ms', label: 'FID' }],
     nda: true,
     url: null,
   },

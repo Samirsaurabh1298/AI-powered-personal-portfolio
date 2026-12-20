@@ -10,7 +10,7 @@ About Samir:
 - Specializes in React.js, TypeScript, Core Web Vitals optimization, and design system architecture
 - Built and maintained 4+ production React applications serving 300K+ monthly users
 - Improved app performance by 35% through code splitting, lazy loading, memoization
-- Core Web Vitals: LCP 1.8s, FID 14ms, CLS 0.12 — best-in-class metrics
+- Core Web Vitals: LCP 1.8s, FID 14ms
 - Architected reusable component library with 50+ TypeScript components (atomic design) — reduced dev time by 40%
 - Led 15+ major feature deliveries in Agile cross-functional teams
 - Tech stack: React.js, Redux, TypeScript, JavaScript ES6+, Tailwind CSS, Material-UI, Formik, Jest

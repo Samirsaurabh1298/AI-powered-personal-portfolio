@@ -15,7 +15,7 @@ const EXPERIENCE: ExperienceItem[] = [
     bullets: [
       'Led frontend development for 4+ production React applications serving 300K+ monthly users across web and mobile-web platforms.',
       'Architected reusable component library with 50+ TypeScript components using atomic design — reduced dev time by 40%.',
-      'Achieved Core Web Vitals compliance: LCP 1.8s, FID 14ms, CLS 0.12 — through code splitting, lazy loading, and critical CSS inlining.',
+      'Achieved Core Web Vitals compliance: LCP 1.8s, FID 14ms — through code splitting, lazy loading, and critical CSS inlining.',
       'Delivered 15+ major features in Agile collaboration with UX, backend, and QA teams.',
     ],
   },
