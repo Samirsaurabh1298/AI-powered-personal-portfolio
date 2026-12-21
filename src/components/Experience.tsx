@@ -13,10 +13,10 @@ const EXPERIENCE: ExperienceItem[] = [
     role: 'Software Engineer',
     company: 'Mahindra First Choice Wheels Ltd. · Bangalore, India',
     bullets: [
-      'Led frontend development for 4+ production React applications serving 300K+ monthly users across web and mobile-web platforms.',
-      'Architected reusable component library with 50+ TypeScript components using atomic design — reduced dev time by 40%.',
-      'Achieved Core Web Vitals compliance: LCP 1.8s, FID 14ms — through code splitting, lazy loading, and critical CSS inlining.',
-      'Delivered 15+ major features in Agile collaboration with UX, backend, and QA teams.',
+      'Scaled 4+ production React applications to 300K+ monthly users by owning end-to-end frontend architecture — component design, performance tuning, and cross-team delivery.',
+      'Reduced team dev time by 40% by architecting a 50+ component TypeScript library using atomic design principles, eliminating duplicate work across 4 apps.',
+      'Achieved Core Web Vitals compliance — LCP 1.8s, FID 14ms — by systematically applying code splitting, lazy loading, and critical CSS inlining across the production stack.',
+      'Shipped 15+ product features on schedule across Agile sprints — including a real-time auction rebuild that drove 30% higher engagement and 20% lower bounce rate.',
     ],
   },
   {
@@ -24,8 +24,8 @@ const EXPERIENCE: ExperienceItem[] = [
     role: 'Frontend Developer Intern',
     company: 'Mahindra First Choice Wheels Ltd. · Bangalore, India',
     bullets: [
-      'Developed responsive web pages from Figma prototypes using React and Bootstrap.',
-      'Reduced design-to-development turnaround by 30% through systematic component reuse.',
+      'Delivered production-ready React pages from Figma prototypes with zero design-revision cycles — pixel-perfect fidelity from first handoff using React and Bootstrap.',
+      'Cut design-to-development turnaround by 30% by building a systematic component reuse pattern adopted across the team.',
     ],
   },
   {
