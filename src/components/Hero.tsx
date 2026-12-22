@@ -120,7 +120,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            Frontend Engineer — React Specialist &amp; Performance Obsessive
+            Frontend Engineer — React · Performance · AI Systems
           </motion.p>
 
           <div className="grid grid-cols-2 gap-x-8 gap-y-5 md:flex md:gap-10 mb-10 md:mb-12">

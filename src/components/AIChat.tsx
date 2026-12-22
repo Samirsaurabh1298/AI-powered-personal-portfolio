@@ -177,6 +177,31 @@ export default function AIChat() {
               ➤
             </button>
           </div>
+          <details style={{ borderTop: '1px solid var(--border)' }}>
+            <summary style={{
+              padding: '10px 14px', fontSize: 11, color: 'var(--muted)',
+              letterSpacing: '0.08em', textTransform: 'uppercase', cursor: 'pointer',
+              listStyle: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              userSelect: 'none',
+            }}>
+              <span>⚙ How this AI works</span>
+              <span style={{ fontSize: 10, opacity: 0.5 }}>▾</span>
+            </summary>
+            <div style={{ padding: '0 14px 12px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <div style={{ fontSize: 11, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <span style={{ color: 'var(--text)', fontWeight: 600 }}>Model: </span>
+                Groq · llama-3.3-70b-versatile
+              </div>
+              <div style={{ fontSize: 11, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <span style={{ color: 'var(--text)', fontWeight: 600 }}>Approach: </span>
+                Custom system prompt containing Samir's full experience, projects, and skills. Responses are scoped to his real profile — the AI won't fabricate credentials.
+              </div>
+              <div style={{ fontSize: 11, color: 'var(--muted)', lineHeight: 1.6 }}>
+                <span style={{ color: 'var(--text)', fontWeight: 600 }}>Guardrails: </span>
+                Stays on-topic, redirects off-scope questions, no hallucinated experience.
+              </div>
+            </div>
+          </details>
         </motion.div>
       </div>
     </section>

@@ -108,6 +108,30 @@ export default function AvatarHero() {
         <div className="avatar-ring-1" />
         <div className="avatar-ring-2" />
 
+        {/* Idle invitation rings — hidden when voice is active */}
+        {!isVoiceActive && !reduceMotion && (
+          <>
+            <motion.div
+              animate={{ scale: [1, 1.06, 1], opacity: [0.5, 0.12, 0.5] }}
+              transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+              style={{
+                position: 'absolute', inset: -10, borderRadius: '50%',
+                border: '1.5px solid rgba(34,211,238,0.35)',
+                pointerEvents: 'none',
+              }}
+            />
+            <motion.div
+              animate={{ scale: [1, 1.08, 1], opacity: [0.3, 0.08, 0.3] }}
+              transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
+              style={{
+                position: 'absolute', inset: -20, borderRadius: '50%',
+                border: '1px solid rgba(34,211,238,0.18)',
+                pointerEvents: 'none',
+              }}
+            />
+          </>
+        )}
+
         {/* Voice state ring (inner) */}
         {isVoiceActive && (
           <motion.div
@@ -258,14 +282,22 @@ export default function AvatarHero() {
             /* Idle: voice CTA + text fallback */
             <>
               {isSupported ? (
-                <button
-                  onClick={startVoiceExperience}
-                  className="meet-samir-btn"
-                  aria-label="Start voice conversation"
-                >
-                  <MicIcon />
-                  Click to meet me
-                </button>
+                <>
+                  <button
+                    onClick={startVoiceExperience}
+                    className="meet-samir-btn"
+                    aria-label="Start voice conversation"
+                  >
+                    <MicIcon />
+                    Click to meet me
+                  </button>
+                  <p style={{
+                    fontSize: 10, color: 'var(--muted)', textAlign: 'center',
+                    letterSpacing: '0.12em', textTransform: 'uppercase', margin: '2px 0 0',
+                  }}>
+                    Voice AI · EN + HI
+                  </p>
+                </>
               ) : (
                 <p style={{ fontSize: 10, color: 'var(--muted)', textAlign: 'center', marginBottom: 4, letterSpacing: '0.03em' }}>
                   🎙 Voice available in Chrome &amp; Edge

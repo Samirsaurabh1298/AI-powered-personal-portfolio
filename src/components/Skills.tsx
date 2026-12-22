@@ -13,7 +13,7 @@ const SKILLS: Skill[] = [
   { icon: '⚡', name: 'Performance', desc: 'Core Web Vitals obsessive — LCP, FID, CLS optimization through code splitting, lazy loading, and memoization.', tags: ['Core Web Vitals', 'Lazy Loading', 'Code Splitting', 'Webpack', 'Vite'] },
   { icon: '🔧', name: 'State & Tooling', desc: 'Managing complex application state and automating workflows for consistent, reliable delivery.', tags: ['Redux', 'Context API', 'Git', 'Jest', 'Postman'] },
   { icon: '☁️', name: 'Cloud & Deploy', desc: 'Deploying and managing frontend assets on cloud infrastructure with CI/CD pipelines.', tags: ['AWS S3', 'AWS Amplify', 'Vercel', 'Netlify'] },
-  { icon: '🤝', name: 'Collaboration', desc: 'Bridging design and engineering in agile teams — from Figma handoff to production.', tags: ['Figma', 'Agile/Scrum', 'Jira', 'REST APIs'] },
+  { icon: '🧠', name: 'AI Engineering', desc: 'Building LLM-powered features with structured prompt engineering, streaming APIs, and responsible AI guardrails.', tags: ['Prompt Engineering', 'LLM APIs', 'Streaming', 'Groq', 'Eval Frameworks', 'DPDP Compliance'] },
 ]
 
 export default function Skills() {
