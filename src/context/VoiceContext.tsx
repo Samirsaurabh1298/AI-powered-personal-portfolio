@@ -47,29 +47,42 @@ function detectLang(text: string): DetectedLang {
 // Order: Edge/Windows neural male voices, then macOS/Chrome quality voices, then any English male voice.
 const PREFERRED_VOICES = [
   'Microsoft Prabhat Online (Natural)', // English (India)
+  'Microsoft Ravi Online (Natural)',    // English (India) male
   'Microsoft Ryan Online (Natural)',
   'Microsoft Guy Online (Natural)',
   'Microsoft Christopher Online (Natural)',
   'Microsoft Eric Online (Natural)',
   'Microsoft Brian Online (Natural)',
-  'Google US English',
+  'Microsoft Andrew Online (Natural)',
+  'Microsoft David Desktop',
+  'Microsoft Mark Desktop',
   'Google UK English Male',
   'Daniel',
   'Alex',
 ]
 
+const FEMALE_VOICE_NAMES = [
+  'zira', 'cortana', 'siri', 'samantha', 'victoria', 'karen', 'moira',
+  'fiona', 'tessa', 'nicky', 'kate', 'susan', 'linda', 'amy', 'joanna',
+  'ruth', 'emma', 'aria', 'jenny', 'female', 'hazel', 'eva',
+]
+
+function isFemale(v: SpeechSynthesisVoice) {
+  const n = v.name.toLowerCase()
+  return FEMALE_VOICE_NAMES.some(f => n.includes(f))
+}
+
 function selectMaleVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-  const english = voices.filter(v => v.lang.toLowerCase().startsWith('en'))
+  const english = voices.filter(v => v.lang.toLowerCase().startsWith('en') && !isFemale(v))
   for (const name of PREFERRED_VOICES) {
     const hit = english.find(v => v.name.includes(name))
     if (hit) return hit
   }
-  const maleNames = ['male', 'david', 'mark', 'guy', 'ryan', 'james', 'george', 'ravi']
+  const maleNames = ['male', 'david', 'mark', 'guy', 'ryan', 'james', 'george', 'ravi', 'andrew', 'eric', 'brian', 'christopher']
   return (
     english.find(v => /natural|neural|online/i.test(v.name) && maleNames.some(k => v.name.toLowerCase().includes(k))) ||
     english.find(v => /natural|neural/i.test(v.name)) ||
     english.find(v => maleNames.some(k => v.name.toLowerCase().includes(k))) ||
-    english.find(v => v.name.toLowerCase().includes('google')) ||
     english[0] ||
     null
   )
