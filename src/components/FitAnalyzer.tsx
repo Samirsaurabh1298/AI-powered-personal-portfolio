@@ -59,8 +59,8 @@ export default function FitAnalyzer() {
         Is Samir a fit for your role?
       </motion.h2>
       <p className="text-[15px] leading-relaxed mb-8" style={{ color: 'var(--muted)', maxWidth: 680 }}>
-        Paste a job description. You get an honest match against my real experience, including the gaps.
-        Your text is sent to the AI model to produce the result and is not stored.
+        Got a role in mind? Paste the job description and see how it lines up with what I've actually built, gaps included.
+        The text goes to an AI model to write the answer. I don't keep a copy.
       </p>
 
       <div style={{ border: '1px solid var(--border)', background: 'var(--bg)', padding: 24 }}>
