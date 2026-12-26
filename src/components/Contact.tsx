@@ -30,7 +30,7 @@ const CONTACT_LINKS: ContactLink[] = [
   { icon: '✉', href: 'mailto:samirsaurabh.dev@gmail.com', label: 'samirsaurabh.dev@gmail.com' },
   { icon: 'in', href: 'https://linkedin.com/in/samirsaurabh', label: 'linkedin.com/in/samirsaurabh', external: true },
   { icon: '⌥', href: 'https://github.com/Samirsaurabh1298', label: 'github.com/Samirsaurabh1298', external: true },
-  { icon: '✆', href: 'tel:+916200432657', label: '+91 6200432657' },
+  { icon: '✆', href: 'tel:+917292926858', label: '+91 7292926858' },
 ]
 
 const INFO_CARDS: InfoCard[] = [

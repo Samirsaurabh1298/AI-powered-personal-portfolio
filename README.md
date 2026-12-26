@@ -142,7 +142,7 @@ Theme preference is saved to `localStorage` and respects `prefers-color-scheme` 
 |----------|------|
 | Email | samirsaurabh.dev@gmail.com |
 | LinkedIn | [linkedin.com/in/samirsaurabh](https://linkedin.com/in/samirsaurabh) |
-| Phone | +91 6200432657 |
+| Phone | +91 7292926858 |
 | Location | Bangalore, India |
 
 ---
