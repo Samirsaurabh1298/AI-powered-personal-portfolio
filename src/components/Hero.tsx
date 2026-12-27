@@ -138,7 +138,7 @@ export default function Hero() {
             <a href="#projects" className="btn-primary">View Projects →</a>
             <a href="#ai-chat" className="btn-secondary">Ask AI →</a>
             <a
-              href="https://drive.google.com/file/d/1T1QPvhqMpnnSoBDuhAWGvkJPhu4lKeny/view?usp=sharing"
+              href="https://drive.google.com/file/d/1_6s61lEVJykxuLfrQ4UC4pZK_BCKMKWr/view?usp=drivesdk"
               target="_blank"
               rel="noreferrer"
               className="btn-resume"
