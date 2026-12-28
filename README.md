@@ -1,4 +1,4 @@
-# 🚀 Samir Saurabh — Frontend Engineer Portfolio
+# 🚀 Samir Saurabh — Full-Stack Engineer Portfolio
 
 > A modern, AI-powered personal portfolio website built with vanilla HTML, CSS, and JavaScript.
 

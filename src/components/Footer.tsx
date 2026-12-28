@@ -9,7 +9,7 @@ export default function Footer() {
             SS<span style={{ color: 'var(--accent)' }}>.</span>
           </div>
           <p className="footer-tagline">
-            Frontend Engineer · React · TypeScript · Core Web Vitals
+            Full-Stack Engineer · React · TypeScript · Core Web Vitals
           </p>
         </div>
 
