@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import avatarImg from '../assets/samir-avatar.jpeg'
+// Served from /public so index.html can preload it; 560px webp (about 12KB) for a 220px display size
+const avatarImg = '/samir-avatar-560.webp'
 import { useChat } from '../context/ChatContext'
 import { useVoice } from '../context/VoiceContext'
 import type { TypewriterTextProps, DetectedLang } from '../types'
@@ -165,6 +166,9 @@ export default function AvatarHero() {
         <div ref={eyeRef} style={{ position: 'absolute', inset: 0, borderRadius: '50%', overflow: 'hidden', willChange: 'transform' }}>
           <motion.img
             src={avatarImg}
+            width={560}
+            height={560}
+            decoding="async"
             alt="Samir Saurabh"
             fetchPriority="high"
             animate={

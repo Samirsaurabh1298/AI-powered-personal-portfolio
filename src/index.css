@@ -96,10 +96,12 @@ html.light body::before { opacity: 0.1; }
   background: var(--accent);
   border-radius: 50%;
   position: fixed;
+  left: 0; top: 0;
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  will-change: transform;
+  transition: width 0.2s, height 0.2s, background 0.2s;
   mix-blend-mode: difference;
 }
 .cursor-ring {
@@ -107,10 +109,12 @@ html.light body::before { opacity: 0.1; }
   border: 1px solid rgba(0, 229, 255, 0.4);
   border-radius: 50%;
   position: fixed;
+  left: 0; top: 0;
   pointer-events: none;
   z-index: 9998;
   transform: translate(-50%, -50%);
-  transition: all 0.15s ease;
+  will-change: transform;
+  transition: width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
 }
 html.light .cursor-ring { border-color: rgba(74, 144, 226, 0.4); }
 

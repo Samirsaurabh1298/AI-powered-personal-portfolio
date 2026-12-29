@@ -10,9 +10,9 @@ export default function Cursor() {
     const onMove = (e: MouseEvent) => {
       pos.current.mx = e.clientX
       pos.current.my = e.clientY
+      // transform (compositor) instead of left/top (layout) so moving the cursor never triggers layout
       if (cursorRef.current) {
-        cursorRef.current.style.left = e.clientX + 'px'
-        cursorRef.current.style.top = e.clientY + 'px'
+        cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`
       }
     }
 
@@ -21,8 +21,7 @@ export default function Cursor() {
       p.rx += (p.mx - p.rx) * 0.12
       p.ry += (p.my - p.ry) * 0.12
       if (ringRef.current) {
-        ringRef.current.style.left = p.rx + 'px'
-        ringRef.current.style.top = p.ry + 'px'
+        ringRef.current.style.transform = `translate3d(${p.rx}px, ${p.ry}px, 0) translate(-50%, -50%)`
       }
       rafRef.current = requestAnimationFrame(animRing)
     }
