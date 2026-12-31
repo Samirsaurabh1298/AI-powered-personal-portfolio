@@ -88,7 +88,7 @@ export default function Navbar() {
         </a>
 
         {/* Hire Me */}
-        <a href="mailto:samirsaurabh.dev@gmail.com" className="btn-secondary" style={{ padding: '7px 14px', fontSize: 12 }}>
+        <a href="#contact" className="btn-secondary" style={{ padding: '7px 14px', fontSize: 12 }}>
           Hire Me
         </a>
 
@@ -150,7 +150,7 @@ export default function Navbar() {
           >
             GitHub
           </a>
-          <a href="mailto:samirsaurabh.dev@gmail.com" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>
+          <a href="#contact" className="mobile-menu-link" onClick={() => setMenuOpen(false)}>
             Hire Me
           </a>
         </div>
