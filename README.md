@@ -125,7 +125,7 @@ Theme preference is saved to `localStorage` and respects `prefers-color-scheme` 
 
 1. **Ediig Auction Platform** — Real-time WebSocket bidding platform (45% perf boost)
 2. **Vehicle Inspection AI Platform** — Dashboard with Chart.js + PDF/CSV export
-3. **Mahindra First Choice Website** — LCP 1.8s, FID 14ms, CLS 0.12
+3. **Mahindra First Choice Website** — LCP 1.8s, INP and CLS tracked
 4. **Yard Management System** — SVG fractional star ratings
 
 ---

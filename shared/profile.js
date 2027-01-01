@@ -5,7 +5,7 @@ Samir Saurabh, Full-Stack Engineer, Bangalore, India. 4+ years at Mahindra First
 
 EVIDENCE (the only facts you may cite):
 - Led frontend for 4+ production React applications serving 300K+ monthly users.
-- Core Web Vitals on production: LCP 1.8s, FID 14ms. About 35% performance improvement via code splitting, lazy loading and memoization.
+- Core Web Vitals on production: LCP 1.8s; INP and CLS tracked and optimized (no specific INP or CLS figure is on record, so never quote one). About 35% performance improvement via code splitting, lazy loading and memoization.
 - Architected a reusable component library of 50+ TypeScript components (atomic design); reduced development time by 40%.
 - Led 15+ major feature deliveries in Agile cross-functional teams.
 - Tech: React, Redux, TypeScript, JavaScript ES6+, Tailwind CSS, Material-UI, Formik, Jest, Vite, Webpack, Git, Postman, Jira, REST APIs, Figma handoff.

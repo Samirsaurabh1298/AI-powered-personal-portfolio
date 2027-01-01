@@ -15,7 +15,7 @@ const EXPERIENCE: ExperienceItem[] = [
     bullets: [
       'Scaled 4+ production React applications to 300K+ monthly users by owning end-to-end frontend architecture — component design, performance tuning, and cross-team delivery.',
       'Reduced team dev time by 40% by architecting a 50+ component TypeScript library using atomic design principles, eliminating duplicate work across 4 apps.',
-      'Achieved Core Web Vitals compliance — LCP 1.8s, FID 14ms — by systematically applying code splitting, lazy loading, and critical CSS inlining across the production stack.',
+      'Improved Core Web Vitals — LCP 1.8s, with INP and CLS tracked — by systematically applying code splitting, lazy loading, and critical CSS inlining across the production stack.',
       'Shipped 15+ product features on schedule across Agile sprints — including a real-time auction rebuild that drove 30% higher engagement and 20% lower bounce rate.',
     ],
   },
